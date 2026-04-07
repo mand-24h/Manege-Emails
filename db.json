@@ -1,0 +1,25 @@
+{
+  "users": {
+    "abdullah": {
+      "role": "owner",
+      "displayName": "العم"
+    },
+    "ahmed": {
+      "role": "staff",
+      "displayName": "عادل"
+    },
+    "sara": {
+      "role": "staff",
+      "displayName": "ريناد"
+    },
+    "khalid": {
+      "role": "user",
+      "displayName": "."
+    },
+    "noura": {
+      "role": "user",
+      "displayName": "5210"
+    }
+  },
+  "emails": {}
+}
