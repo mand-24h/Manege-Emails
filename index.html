@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة إيميلات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ══ PAGE LOADER ══════════════════════════════════════ -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-text">عمك عبدالله 😎</div>
+  </div>
+</div>
+
+<!-- ══ TOAST CONTAINER ══════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ══ LOGIN PAGE ════════════════════════════════════════ -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="login-orb orb-1"></div>
+    <div class="login-orb orb-2"></div>
+    <div class="login-orb orb-3"></div>
+    <div class="login-grid"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-icon">📧</span>
+      <h1>إدارة إيميلات</h1>
+      <p>نظام إدارة احترافي</p>
+    </div>
+    <div class="form-group">
+      <label>اليوزرنيم</label>
+      <input type="text" id="login-username" placeholder="أدخل اليوزرنيم..." autocomplete="off">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">
+      <span>دخول</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M14 12H3"/></svg>
+    </button>
+    <div id="login-error" class="login-error"></div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ═══════════════════════════════════════════ -->
+<div id="page-app" class="page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span>📧</span>
+        <span class="sidebar-title">إيميلات</span>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="nav-avatar">ع</div>
+      <div class="user-info">
+        <div class="user-name" id="nav-username">عبدالله</div>
+        <div class="user-role" id="nav-role">Owner</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">الرئيسي</div>
+      <a href="#" class="nav-item active" data-page="dashboard" onclick="navigate('dashboard', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>لوحة التحكم</span>
+      </a>
+      <a href="#" class="nav-item" data-page="my-emails" onclick="navigate('my-emails', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>إيميلاتي</span>
+        <span class="nav-badge" id="nav-email-count">0</span>
+      </a>
+      <a href="#" class="nav-item" data-page="add-email" onclick="navigate('add-email', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>أضف إيميل</span>
+      </a>
+      <a href="#" class="nav-item" data-page="search" onclick="navigate('search', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>البحث</span>
+      </a>
+
+      <div class="nav-section-label staff-only" id="nav-staff-section">الإدارة</div>
+      <a href="#" class="nav-item staff-only" data-page="staff" onclick="navigate('staff', this)" id="nav-staff">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>لوحة الستاف</span>
+        <span class="nav-badge alert" id="nav-alert-count" style="display:none">0</span>
+      </a>
+      <a href="#" class="nav-item staff-only" data-page="problems" onclick="navigate('problems', this)" id="nav-problems">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>إيميلات مشاكل</span>
+      </a>
+
+      <div class="nav-section-label owner-only" id="nav-owner-section">المالك</div>
+      <a href="#" class="nav-item owner-only" data-page="owner" onclick="navigate('owner', this)" id="nav-owner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>لوحة المالك</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        خروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- ─── DASHBOARD ─────────────────────────────────── -->
+    <section id="section-dashboard" class="content-section active">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">لوحة التحكم</h2>
+          <p class="page-subtitle">مرحباً، <span id="dash-username">عبدالله</span> 👋</p>
+        </div>
+        <div class="page-actions">
+          <span class="date-badge" id="current-date"></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" style="--accent:#6366f1">
+          <div class="stat-icon">📧</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">إجمالي الإيميلات</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-card" style="--accent:#10b981">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-active">0</div>
+            <div class="stat-label">إيميلات شغالة</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-card" style="--accent:#f59e0b">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-near-close">0</div>
+            <div class="stat-label">قريبة من الإغلاق</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-card" style="--accent:#ef4444">
+          <div class="stat-icon">🔴</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-problems">0</div>
+            <div class="stat-label">فيها مشاكل</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>إيميلات تحتاج إغلاق</h3>
+            <span class="card-badge warning" id="close-count">0</span>
+          </div>
+          <div id="close-list" class="email-mini-list">
+            <div class="empty-state small">لا يوجد إيميلات تحتاج إغلاق 🎉</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>آخر الإيميلات المضافة</h3>
+          </div>
+          <div id="recent-list" class="email-mini-list">
+            <div class="empty-state small">ما أضفت إيميلات بعد</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MY EMAILS ──────────────────────────────────── -->
+    <section id="section-my-emails" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">إيميلاتي</h2>
+          <p class="page-subtitle">كل إيميلاتك في مكان واحد</p>
+        </div>
+        <button class="btn-primary small" onclick="navigate('add-email', null)">+ أضف إيميل</button>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterEmails('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterEmails('active', this)">شغال</button>
+        <button class="filter-btn" onclick="filterEmails('need-close', this)">يحتاج إغلاق</button>
+        <button class="filter-btn" onclick="filterEmails('problem', this)">فيه مشكلة</button>
+      </div>
+
+      <div id="emails-grid" class="emails-grid">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <div>ما أضفت أي إيميل بعد</div>
+          <button class="btn-primary small" onclick="navigate('add-email', null)">أضف الأول</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ADD EMAIL ──────────────────────────────────── -->
+    <section id="section-add-email" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">أضف إيميل</h2>
+          <p class="page-subtitle">أضف إيميل واحد أو أكثر</p>
+        </div>
+      </div>
+
+      <div class="add-email-container">
+        <div class="add-card">
+          <h3 class="add-section-title">📝 إيميل واحد</h3>
+          <div class="form-group">
+            <label>الإيميل</label>
+            <input type="email" id="single-email" placeholder="example@gmail.com" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label>الباسورد</label>
+            <div class="password-row">
+              <input type="text" id="single-password" placeholder="الباسورد..." dir="ltr">
+              <button class="btn-ghost" onclick="generatePassword('single-password')">🎲 توليد</button>
+            </div>
+          </div>
+          <div class="pass-boxes">
+            <div class="pass-box" onclick="selectPassBox(this, 'single-password', 'letters')">أحرف</div>
+            <div class="pass-box" onclick="selectPassBox(this, 'single-password', 'numbers')">أرقام</div>
+            <div class="pass-box" onclick="selectPassBox(this, 'single-password', 'mixed')">مختلط</div>
+            <div class="pass-box" onclick="selectPassBox(this, 'single-password', 'strong')">قوي</div>
+          </div>
+          <button class="btn-primary" onclick="addSingleEmail()">أضف الإيميل</button>
+        </div>
+
+        <div class="add-card">
+          <h3 class="add-section-title">📋 عدة إيميلات</h3>
+          <div class="form-group">
+            <label>أدخل الإيميلات (كل سطر: إيميل:باسورد)</label>
+            <textarea id="bulk-emails" placeholder="test@gmail.com:password123&#10;another@gmail.com:pass456" rows="8" dir="ltr"></textarea>
+          </div>
+          <button class="btn-primary" onclick="addBulkEmails()">أضف الكل</button>
+        </div>
+      </div>
+
+      <div id="add-results" class="add-results" style="display:none"></div>
+    </section>
+
+    <!-- ─── SEARCH ─────────────────────────────────────── -->
+    <section id="section-search" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">البحث</h2>
+          <p class="page-subtitle">ابحث عن أي إيميل في النظام</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="ابحث بالإيميل..." oninput="doSearch()" dir="ltr">
+      </div>
+
+      <div id="search-results" class="emails-grid">
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <div>ابدأ الكتابة للبحث</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STAFF ──────────────────────────────────────── -->
+    <section id="section-staff" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">لوحة الستاف</h2>
+          <p class="page-subtitle">رؤية شاملة لكل الإيميلات والتنبيهات</p>
+        </div>
+      </div>
+
+      <div id="staff-alerts" class="alerts-container"></div>
+
+      <div class="card-header" style="margin-bottom:1rem">
+        <h3>كل الإيميلات</h3>
+        <input type="text" id="staff-search" placeholder="بحث..." oninput="filterStaffEmails()" dir="ltr" style="width:200px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:Cairo,sans-serif">
+      </div>
+      <div id="staff-emails-grid" class="emails-grid"></div>
+    </section>
+
+    <!-- ─── PROBLEMS ───────────────────────────────────── -->
+    <section id="section-problems" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">إيميلات فيها مشكلة</h2>
+          <p class="page-subtitle">الإيميلات اللي ما تشتغل أو مو موجودة</p>
+        </div>
+      </div>
+      <div id="problems-grid" class="emails-grid"></div>
+    </section>
+
+    <!-- ─── OWNER ──────────────────────────────────────── -->
+    <section id="section-owner" class="content-section">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">لوحة المالك 👑</h2>
+          <p class="page-subtitle">تحكم كامل في النظام</p>
+        </div>
+        <button class="btn-primary small" onclick="runManualCheck()">🔍 فحص يدوي</button>
+      </div>
+
+      <div class="stats-grid owner-stats">
+        <div class="stat-card" style="--accent:#8b5cf6">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <div class="stat-num" id="owner-stat-users">0</div>
+            <div class="stat-label">المستخدمين</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#06b6d4">
+          <div class="stat-icon">📧</div>
+          <div class="stat-info">
+            <div class="stat-num" id="owner-stat-total">0</div>
+            <div class="stat-label">إجمالي الإيميلات</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#10b981">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-num" id="owner-stat-active">0</div>
+            <div class="stat-label">شغالة</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#ef4444">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-info">
+            <div class="stat-num" id="owner-stat-problems">0</div>
+            <div class="stat-label">مشاكل</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="add-email-container">
+        <div class="add-card">
+          <h3 class="add-section-title">➕ أضف إيميل لمستخدم</h3>
+          <div class="form-group">
+            <label>المستخدم</label>
+            <select id="owner-add-user" style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:Cairo,sans-serif;font-size:14px"></select>
+          </div>
+          <div class="form-group">
+            <label>الإيميل</label>
+            <input type="email" id="owner-add-email" placeholder="example@gmail.com" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label>الباسورد</label>
+            <input type="text" id="owner-add-password" placeholder="الباسورد..." dir="ltr">
+          </div>
+          <button class="btn-primary" onclick="ownerAddEmail()">أضف</button>
+        </div>
+
+        <div class="add-card">
+          <h3 class="add-section-title">👥 المستخدمين</h3>
+          <div id="owner-users-list"></div>
+        </div>
+      </div>
+
+      <div class="card-header" style="margin-top:2rem;margin-bottom:1rem">
+        <h3>كل الإيميلات</h3>
+      </div>
+      <div id="owner-emails-grid" class="emails-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══ MODAL ══════════════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">تعديل الإيميل</h3>
+      <button onclick="closeModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
